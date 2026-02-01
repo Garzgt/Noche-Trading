@@ -1,0 +1,111 @@
+.section {
+  margin-bottom: var(--spacing-xxxl);
+}
+
+/* Mission & Vision Cards */
+.missionVision {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxxl);
+}
+
+.card {
+  text-align: center;
+}
+
+.cardIcon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--spacing-xl) auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-soft);
+  border-radius: 50%;
+  color: var(--color-primary-main);
+}
+
+.cardTitle {
+  font-size: var(--font-xxl);
+  font-weight: var(--font-bold);
+  color: var(--color-text-dark);
+  margin: 0 0 var(--spacing-base) 0;
+}
+
+.cardText {
+  font-size: var(--font-base);
+  color: var(--color-text);
+  line-height: var(--line-relaxed);
+  margin: 0;
+}
+
+/* Core Values */
+.values {
+  padding-top: var(--spacing-xxl);
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xxl);
+}
+
+.valueCard {
+  padding: var(--spacing-xl);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  text-align: center;
+  transition: all var(--transition-normal);
+}
+
+.valueCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.valueIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--spacing-lg) auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-secondary-main);
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+}
+
+.valueTitle {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-dark);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.valueDescription {
+  font-size: var(--font-md);
+  color: var(--color-text-light);
+  line-height: var(--line-normal);
+  margin: 0;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .missionVision {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .valuesGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

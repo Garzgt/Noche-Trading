@@ -1,0 +1,186 @@
+.section {
+  margin-bottom: var(--spacing-xxxl);
+}
+
+/* Overview */
+.overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xxl);
+  margin-bottom: var(--spacing-xxxl);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.text {
+  font-size: var(--font-base);
+  color: var(--color-text);
+  line-height: var(--line-relaxed);
+  margin: 0;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-lg);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.statNumber {
+  font-size: var(--font-xxxl);
+  font-weight: var(--font-bold);
+  color: var(--color-primary-main);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: var(--font-sm);
+  color: var(--color-text-light);
+  margin-top: var(--spacing-xs);
+}
+
+/* Timeline */
+.timeline {
+  padding-top: var(--spacing-xxl);
+}
+
+.milestones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xxl);
+  position: relative;
+}
+
+.milestones::before {
+  content: '';
+  position: absolute;
+  left: 60px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.milestone {
+  display: flex;
+  gap: var(--spacing-xl);
+  position: relative;
+}
+
+.milestoneYear {
+  width: 80px;
+  flex-shrink: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-primary-main);
+  text-align: center;
+  padding: var(--spacing-sm) 0;
+  position: relative;
+}
+
+.milestoneYear::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary-main);
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.milestoneContent {
+  flex: 1;
+  background: var(--color-white);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.milestoneTitle {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-dark);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.milestoneDescription {
+  font-size: var(--font-base);
+  color: var(--color-text-light);
+  line-height: var(--line-normal);
+  margin: 0;
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+  .overview {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .imageWrapper {
+    height: 500px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .statNumber {
+    font-size: var(--font-xxl);
+  }
+
+  .milestones::before {
+    left: 40px;
+  }
+
+  .milestoneYear {
+    width: 60px;
+    font-size: var(--font-base);
+  }
+
+  .milestoneYear::after {
+    right: -10px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .milestoneContent {
+    padding: var(--spacing-lg);
+  }
+}
