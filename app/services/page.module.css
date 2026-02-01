@@ -1,0 +1,125 @@
+.page {
+  padding: var(--spacing-xl) 0 0 0;
+}
+
+/* Services Grid */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxxl);
+}
+
+/* Process Section */
+.processSection {
+  padding: var(--spacing-xxl);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xxxl);
+}
+
+.processSteps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xxl);
+}
+
+.processStep {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  position: relative;
+}
+
+.stepNumber {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-main);
+  color: var(--color-white);
+  font-size: var(--font-xxl);
+  font-weight: var(--font-bold);
+  border-radius: 50%;
+}
+
+.stepContent {
+  flex: 1;
+  background: var(--color-white);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.stepTitle {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-dark);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.stepDescription {
+  font-size: var(--font-base);
+  color: var(--color-text-light);
+  margin: 0;
+  line-height: var(--line-normal);
+}
+
+.stepArrow {
+  display: none;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .servicesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .processSteps {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .processStep {
+    flex-direction: column;
+    text-align: center;
+    flex: 1;
+  }
+
+  .stepContent {
+    width: 100%;
+  }
+
+  .stepArrow {
+    display: flex;
+    position: absolute;
+    right: -20px;
+    top: 28px;
+    color: var(--color-primary-main);
+  }
+
+  .processStep:last-child .stepArrow {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stepNumber {
+    width: 48px;
+    height: 48px;
+    font-size: var(--font-xl);
+  }
+
+  .stepContent {
+    padding: var(--spacing-lg);
+  }
+}
