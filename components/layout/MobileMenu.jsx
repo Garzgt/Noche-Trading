@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import styles from './MobileMenu.module.css'
@@ -11,10 +11,14 @@ import { siteConfig } from '@/config/site'
 
 export default function MobileMenu({ isOpen, onClose }) {
   const pathname = usePathname()
+  const previousPathname = useRef(pathname)
 
-  // Close menu on route change
+  // Close menu on route change (only when pathname actually changes)
   useEffect(() => {
-    onClose()
+    if (previousPathname.current !== pathname) {
+      onClose()
+      previousPathname.current = pathname
+    }
   }, [pathname, onClose])
 
   // Prevent scroll when menu is open
