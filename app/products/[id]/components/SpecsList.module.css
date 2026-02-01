@@ -1,0 +1,36 @@
+.specsList {
+  display: grid;
+  gap: var(--spacing-md);
+  margin: 0;
+}
+
+.specItem {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--spacing-base);
+  padding: var(--spacing-md);
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+}
+
+.specLabel {
+  font-size: var(--font-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.specValue {
+  font-size: var(--font-base);
+  color: var(--color-text-dark);
+  margin: 0;
+  word-break: break-word;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .specItem {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+}

@@ -13,7 +13,7 @@ export default function AboutSection() {
           {/* Image */}
           <div className={styles.imageWrapper}>
             <Image
-              src="/images/about-banner.jpg"
+              src="https://placehold.co/1200x800/1E3A8A/FFFFFF/jpg?text=About+Us"
               alt="About Noche Trading"
               fill
               className={styles.image}

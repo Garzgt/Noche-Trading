@@ -29,15 +29,15 @@ export const ITEMS_PER_PAGE = 12
 export const DELIVERY_PROOFS_PER_PAGE = 9
 
 // Image Placeholders
-export const PLACEHOLDER_IMAGE = '/images/placeholder.png'
-export const PLACEHOLDER_PRODUCT = '/images/placeholder-product.png'
-export const PLACEHOLDER_CATEGORY = '/images/placeholder-category.png'
+export const PLACEHOLDER_IMAGE = 'https://placehold.co/600x600/E2E8F0/94A3B8/png?text=No+Image'
+export const PLACEHOLDER_PRODUCT = 'https://placehold.co/800x600/E2E8F0/94A3B8/png?text=Product'
+export const PLACEHOLDER_CATEGORY = 'https://placehold.co/600x400/E2E8F0/94A3B8/png?text=Category'
 
 // Revalidation Times (in seconds)
 export const REVALIDATE_TIME = {
   PRODUCTS: 3600,        // 1 hour
   CATEGORIES: 3600,      // 1 hour
-  DELIVERY_PROOFS: 1800, // 30 minutes
+  DELIVERY_PROOFS: 1800, // 30 minutes~
   HOME: 1800,            // 30 minutes
 }
 

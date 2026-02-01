@@ -3,74 +3,167 @@
                     Reference Document for AI Assistants
 ================================================================================
 
-PROJECT STATUS: Components Layer Complete ✅
+PROJECT STATUS: Core Pages In Progress
 LAST UPDATED: [Current Date]
-NEXT STEP: Build app/layout.js (Root Layout)
+COMPLETED: Homepage, Products, Product Detail, Category Page
+NEXT STEP: About, Contact, Delivery Gallery, Services pages
 
 ================================================================================
 TECHNOLOGY STACK
 ================================================================================
-- Next.js 15 (App Router)
+- Next.js 15/16 (App Router)
 - Tailwind CSS v4 (responsive design)
 - CSS Modules (component styling)
-- Supabase (read-only database)
+- Supabase (read-only database + real-time)
 - JavaScript (NO TypeScript)
 
 ================================================================================
-COMPLETED COMPONENTS & FILES
+IMPORTANT NOTES
+================================================================================
+1. Tailwind v4 uses: @import 'tailwindcss' (NOT @tailwind base/components/utilities)
+2. React DevTools may show Suspense errors - disable extension if needed
+3. Dynamic route params must be awaited: const { id } = await params
+4. Real-time updates implemented via useRealtimeProducts hook
+
+================================================================================
+COMPLETED FILES
 ================================================================================
 
-1. CONFIG FILES (config/)
-   ----------------------
-   ✅ config/supabase.js          - Supabase client setup
-   ✅ config/site.js               - Site metadata & contact info
-   ✅ config/navigation.js         - Menu items (mainNavigation, footerNavigation)
+CONFIG FILES (config/)
+----------------------
+✅ config/supabase.js          - Supabase client setup
+✅ config/site.js               - Site metadata & contact info
+✅ config/navigation.js         - Menu items (mainNavigation, footerNavigation)
 
-2. STYLES (styles/)
-   ----------------
-   ✅ styles/colors.css            - CSS color variables
-   ✅ styles/spacing.css           - Spacing, radius, shadows
-   ✅ styles/fonts.css             - Typography variables
-   ✅ styles/animations.css        - Keyframes & animation classes
+STYLES (styles/)
+----------------
+✅ styles/colors.css            - CSS color variables
+✅ styles/spacing.css           - Spacing, radius, shadows
+✅ styles/fonts.css             - Typography variables
+✅ styles/animations.css        - Keyframes & animation classes
 
-3. UTILITIES (utils/)
-   ------------------
-   ✅ utils/constants.js           - Stock status, pagination, revalidation times
-   ✅ utils/formatters.js          - formatPrice(), formatDate(), formatPhone()
-   ✅ utils/helpers.js             - cn(), slugify(), getImageUrl(), debounce()
-   ✅ utils/validation.js          - Form validation, email/phone validators
-   ✅ utils/email.js               - Resend email service (server-side only)
+GLOBAL STYLES
+-------------
+✅ app/globals.css              - Imports all styles + Tailwind v4
 
-4. UI COMPONENTS (components/ui/)
-   -------------------------------
-   ✅ Button.jsx + .module.css     - Variants: primary, secondary, outline, ghost, danger
-   ✅ Card.jsx + .module.css       - Variants: default, outlined, elevated
-   ✅ Input.jsx + .module.css      - Text input with label, error, helper
-   ✅ Textarea.jsx + .module.css   - Multiline input
-   ✅ Badge.jsx + .module.css      - Status badges (success, warning, error, info)
-   ✅ Modal.jsx + .module.css      - Dialog with overlay (client component)
-   ✅ Skeleton.jsx + .module.css   - Loading placeholder
-   ✅ EmptyState.jsx + .module.css - No data message
-   ✅ Toast.jsx + .module.css      - Notifications (client component)
-   ✅ LoadingSpinner.jsx + .module.css - Spinning loader
+UTILITIES (utils/)
+------------------
+✅ utils/constants.js           - Stock status, pagination, revalidation times
+✅ utils/formatters.js          - formatPrice(), formatDate(), formatPhone()
+✅ utils/helpers.js             - cn(), slugify(), getImageUrl(), debounce()
+✅ utils/validation.js          - Form validation, email/phone validators
+✅ utils/email.js               - Resend email service (server-side only)
+✅ utils/useRealtimeProducts.js - Real-time product updates hook
 
-5. SHARED COMPONENTS (components/shared/)
-   ---------------------------------------
-   ✅ Logo.jsx + .module.css       - "NOCHE TRADING" text logo
-   ✅ Container.jsx + .module.css  - Max-width wrapper (default/narrow/wide/full)
-   ✅ PageTitle.jsx + .module.css  - H1 page heading with subtitle
-   ✅ SectionTitle.jsx + .module.css - H2 section heading with variants
+UI COMPONENTS (components/ui/)
+-------------------------------
+✅ Button.jsx + .module.css     - Variants: primary, secondary, outline, ghost, danger
+✅ Card.jsx + .module.css       - Variants: default, outlined, elevated
+✅ Input.jsx + .module.css      - Text input with label, error, helper
+✅ Textarea.jsx + .module.css   - Multiline input
+✅ Badge.jsx + .module.css      - Status badges (success, warning, error, info)
+✅ Modal.jsx + .module.css      - Dialog with overlay (client component)
+✅ Skeleton.jsx + .module.css   - Loading placeholder
+✅ EmptyState.jsx + .module.css - No data message
+✅ Toast.jsx + .module.css      - Notifications (client component)
+✅ LoadingSpinner.jsx + .module.css - Spinning loader
 
-6. LAYOUT COMPONENTS (components/layout/)
-   ---------------------------------------
-   ✅ Header.jsx + .module.css     - Sticky header with nav (client component)
-   ✅ MobileMenu.jsx + .module.css - Slide-in menu (client component)
-   ✅ Footer.jsx + .module.css     - Multi-column footer
-   ✅ Breadcrumbs.jsx + .module.css - Navigation trail
+SHARED COMPONENTS (components/shared/)
+---------------------------------------
+✅ Logo.jsx + .module.css       - "NOCHE TRADING" text logo
+✅ Container.jsx + .module.css  - Max-width wrapper (default/narrow/wide/full)
+✅ PageTitle.jsx + .module.css  - H1 page heading with subtitle
+✅ SectionTitle.jsx + .module.css - H2 section heading with variants
 
-7. GLOBAL STYLES
-   -------------
-   ✅ app/globals.css              - Imports all styles + Tailwind v4
+LAYOUT COMPONENTS (components/layout/)
+---------------------------------------
+✅ Header.jsx + .module.css     - Sticky header with nav (client component)
+✅ MobileMenu.jsx + .module.css - Slide-in menu (client component)
+✅ Footer.jsx + .module.css     - Multi-column footer
+✅ Breadcrumbs.jsx + .module.css - Navigation trail
+
+HOME COMPONENTS (components/home/)
+-----------------------------------
+✅ Hero.jsx + .module.css             - Full-width hero with background
+✅ FeaturedCategories.jsx + .module.css - Category grid
+✅ FeaturedProducts.jsx + .module.css   - Products carousel
+✅ DeliveryShowcase.jsx + .module.css   - Recent deliveries
+✅ AboutSection.jsx + .module.css       - Company intro
+✅ CTASection.jsx + .module.css         - Call-to-action section
+
+ROOT LAYOUT & PAGES
+-------------------
+✅ app/layout.js + .module.css    - Root layout with Header/Footer
+✅ app/not-found.jsx + .module.css - 404 page
+✅ app/page.js + .module.css      - Homepage
+
+PRODUCTS PAGES
+--------------
+✅ app/products/page.jsx                - All products (with Suspense)
+✅ app/products/page.module.css
+✅ app/products/loading.jsx             - Loading skeleton
+✅ app/products/loading.module.css
+✅ app/products/ProductsClient.jsx      - Client component with real-time
+✅ app/products/services/productService.js
+
+✅ app/products/components/ProductCard.jsx + .module.css
+✅ app/products/components/ProductGrid.jsx + .module.css
+✅ app/products/components/ProductFilter.jsx + .module.css
+✅ app/products/components/SearchBar.jsx + .module.css
+
+PRODUCT DETAIL PAGE
+-------------------
+✅ app/products/[id]/page.jsx + .module.css
+✅ app/products/[id]/services/productDetailService.js
+✅ app/products/[id]/components/ImageGallery.jsx + .module.css
+✅ app/products/[id]/components/SpecsList.jsx + .module.css
+✅ app/products/[id]/components/PriceSection.jsx + .module.css
+✅ app/products/[id]/components/InquireButton.jsx + .module.css
+
+CATEGORY PAGE
+-------------
+✅ app/products/category/[slug]/page.jsx + .module.css
+✅ app/products/category/[slug]/services/categoryService.js
+✅ app/products/category/[slug]/components/CategoryHeader.jsx + .module.css
+
+================================================================================
+PENDING FILES (TO BE BUILT)
+================================================================================
+
+ABOUT PAGE
+----------
+⏳ app/about/page.jsx + .module.css
+⏳ app/about/components/CompanyHistory.jsx + .module.css
+⏳ app/about/components/MissionVision.jsx + .module.css
+⏳ app/about/components/WhyChooseUs.jsx + .module.css
+⏳ app/about/services/aboutService.js
+
+CONTACT PAGE
+------------
+⏳ app/contact/page.jsx + .module.css
+⏳ app/contact/components/ContactForm.jsx + .module.css
+⏳ app/contact/components/ContactInfo.jsx + .module.css
+⏳ app/contact/components/GoogleMap.jsx + .module.css
+⏳ app/contact/services/contactService.js
+
+DELIVERY GALLERY
+----------------
+⏳ app/delivery-gallery/page.jsx + .module.css
+⏳ app/delivery-gallery/components/DeliveryCard.jsx + .module.css
+⏳ app/delivery-gallery/components/DeliveryGrid.jsx + .module.css
+⏳ app/delivery-gallery/components/CategoryFilter.jsx + .module.css
+⏳ app/delivery-gallery/components/Lightbox.jsx + .module.css
+⏳ app/delivery-gallery/services/deliveryService.js
+
+SERVICES PAGE
+-------------
+⏳ app/services/page.jsx + .module.css
+⏳ app/services/components/ServiceCard.jsx + .module.css
+
+API ROUTES
+----------
+⏳ app/api/inquiries/route.js
+⏳ app/api/revalidate/route.js
 
 ================================================================================
 ENVIRONMENT VARIABLES (.env.local)
@@ -79,6 +172,29 @@ NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 # RESEND_API_KEY=your_key (add later for email)
 # NEXT_PUBLIC_SITE_URL=https://nochetrading.com (add for production)
+# NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_key (add for contact page)
+
+================================================================================
+NEXT.JS CONFIG (next.config.mjs)
+================================================================================
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'ylilxzkvrygguoundjmy.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
+    ],
+  },
+}
+
+export default nextConfig
 
 ================================================================================
 KEY DESIGN SYSTEM REFERENCE
@@ -157,76 +273,6 @@ TAILWIND BREAKPOINTS
   xl:  1280px (wide desktop)
 
 ================================================================================
-USAGE PATTERNS
-================================================================================
-
-1. IMPORTING COMPONENTS
-   --------------------
-   import Button from '@/components/ui/Button'
-   import Container from '@/components/shared/Container'
-   import Header from '@/components/layout/Header'
-
-2. USING SUPABASE
-   --------------
-   import { supabase } from '@/config/supabase'
-   
-   const { data } = await supabase
-     .from('products')
-     .select('*')
-     .eq('category_id', categoryId)
-
-3. FORMATTING DATA
-   ---------------
-   import { formatPrice, formatDate } from '@/utils/formatters'
-   
-   formatPrice(1250.50)        // "₱1,250.50"
-   formatDate('2025-01-15')    // "January 15, 2025"
-
-4. VALIDATION
-   ----------
-   import { validateContactForm } from '@/utils/validation'
-   
-   const { isValid, errors } = validateContactForm({
-     name: 'John',
-     email: 'john@email.com',
-     message: 'Hello'
-   })
-
-5. HELPER FUNCTIONS
-   ----------------
-   import { cn, slugify, getImageUrl } from '@/utils/helpers'
-   
-   cn('class1', condition && 'class2')  // Combine classes
-   slugify('Metal Roofing')             // "metal-roofing"
-   getImageUrl(url, fallback)           // URL with fallback
-
-6. CONSTANTS
-   ---------
-   import { STOCK_STATUS, STOCK_STATUS_LABELS } from '@/utils/constants'
-   
-   STOCK_STATUS.IN_STOCK                    // "in_stock"
-   STOCK_STATUS_LABELS[STOCK_STATUS.IN_STOCK] // "In Stock"
-
-7. TAILWIND + CSS MODULES PATTERN
-   -------------------------------
-   import styles from './Component.module.css'
-   
-   <div className={`${styles.card} md:w-1/2 lg:w-1/3`}>
-     {/* Tailwind for responsive, CSS Module for styling */}
-   </div>
-
-8. CLIENT COMPONENTS (when needed)
-   -------------------------------
-   'use client'  // Add at top of file
-   
-   import { useState } from 'react'
-   
-   export default function Component() {
-     const [state, setState] = useState(false)
-     // ...
-   }
-
-================================================================================
 DATABASE SCHEMA (Supabase - READ ONLY)
 ================================================================================
 
@@ -283,73 +329,73 @@ TABLE: inquiries (website only)
 - status (VARCHAR)             ← "new", "read", "replied"
 - created_at (TIMESTAMP)
 
-COMMON QUERY PATTERNS
----------------------
-// Get all active categories
-const { data } = await supabase
-  .from('categories')
-  .select('*')
-  .eq('is_active', true)
-  .order('display_order')
-
-// Get products with images and category
-const { data } = await supabase
-  .from('products')
-  .select(`
-    *,
-    category:categories(*),
-    images:product_images(*)
-  `)
-  .eq('categories.is_active', true)
-
-// Get single product
-const { data } = await supabase
-  .from('products')
-  .select(`
-    *,
-    category:categories(*),
-    images:product_images(*)
-  `)
-  .eq('id', productId)
-  .single()
-
-// Get delivery proofs with category
-const { data } = await supabase
-  .from('delivery_proofs')
-  .select(`
-    *,
-    category:categories(id, name)
-  `)
-  .order('delivery_date', { ascending: false })
-
 ================================================================================
-SITE CONFIGURATION (config/site.js)
+USAGE PATTERNS
 ================================================================================
-siteConfig.name             // "Noche Trading"
-siteConfig.description      // Company description
-siteConfig.contact.phone    // Phone number
-siteConfig.contact.email    // Email
-siteConfig.contact.address  // Physical address
-siteConfig.social.facebook  // Social media links
-siteConfig.social.instagram
 
-================================================================================
-NAVIGATION (config/navigation.js)
-================================================================================
-mainNavigation = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Products', href: '/products' },
-  { label: 'Delivery Gallery', href: '/delivery-gallery' },
-  { label: 'Services', href: '/services' },
-  { label: 'Contact', href: '/contact' }
-]
+1. IMPORTING COMPONENTS
+   --------------------
+   import Button from '@/components/ui/Button'
+   import Container from '@/components/shared/Container'
+   import Header from '@/components/layout/Header'
 
-footerNavigation = {
-  company: [...],
-  products: [...],
-  legal: [...]
-}
+2. USING SUPABASE
+   --------------
+   import { supabase } from '@/config/supabase'
+   
+   const { data } = await supabase
+     .from('products')
+     .select('*')
+     .eq('category_id', categoryId)
+
+3. FORMATTING DATA
+   ---------------
+   import { formatPrice, formatDate } from '@/utils/formatters'
+   
+   formatPrice(1250.50)        // "₱1,250.50"
+   formatDate('2025-01-15')    // "January 15, 2025"
+
+4. VALIDATION
+   ----------
+   import { validateContactForm } from '@/utils/validation'
+   
+   const { isValid, errors } = validateContactForm(data)
+
+5. HELPER FUNCTIONS
+   ----------------
+   import { cn, slugify, getImageUrl } from '@/utils/helpers'
+   
+   cn('class1', condition && 'class2')  // Combine classes
+   slugify('Metal Roofing')             // "metal-roofing"
+   getImageUrl(url, fallback)           // URL with fallback
+
+6. CONSTANTS
+   ---------
+   import { STOCK_STATUS, STOCK_STATUS_LABELS } from '@/utils/constants'
+
+7. TAILWIND + CSS MODULES PATTERN
+   -------------------------------
+   import styles from './Component.module.css'
+   
+   <div className={`${styles.card} md:w-1/2 lg:w-1/3`}>
+
+8. CLIENT COMPONENTS (when needed)
+   -------------------------------
+   'use client'
+   import { useState } from 'react'
+
+9. DYNAMIC PARAMS (Next.js 15/16)
+   ------------------------------
+   export default async function Page({ params }) {
+     const { id } = await params  // Must await params
+     // ...
+   }
+
+10. REAL-TIME PRODUCTS
+    ------------------
+    import { useRealtimeProducts } from '@/utils/useRealtimeProducts'
+    
+    const products = useRealtimeProducts(initialProducts)
 
 ================================================================================
 COMPONENT API REFERENCE
@@ -370,7 +416,6 @@ variant: 'default' | 'outlined' | 'elevated'
 padding: 'none' | 'sm' | 'md' | 'lg'
 hoverable: boolean
 clickable: boolean
-onClick: function
 
 Input Props:
 ------------
@@ -381,8 +426,6 @@ value: string
 error: string
 helperText: string
 required: boolean
-disabled: boolean
-onChange: function
 
 Badge Props:
 ------------
@@ -395,13 +438,11 @@ isOpen: boolean
 onClose: function
 title: string
 size: 'sm' | 'md' | 'lg' | 'xl'
-showCloseButton: boolean
 
 Logo Props:
 -----------
 variant: 'default' | 'light' | 'dark'
 size: 'sm' | 'md' | 'lg' | 'xl'
-href: string
 
 Container Props:
 ----------------
@@ -423,172 +464,144 @@ Breadcrumbs Props:
 ------------------
 items: [{ label: string, href: string }]
 
-================================================================================
-FOLDER STRUCTURE STILL NEEDED
-================================================================================
-
-📦app/
- ┣ 📂about/                    ← Needs content
- ┣ 📂contact/                  ← Needs content
- ┣ 📂delivery-gallery/         ← Needs content
- ┣ 📂products/                 ← Needs content
- ┣ 📂services/                 ← Needs content
- ┣ 📂api/
- ┃ ┣ 📂inquiries/              ← Needs route handler
- ┃ ┗ 📂revalidate/             ← Needs route handler
- ┣ 📜layout.js                 ← NEXT TO BUILD
- ┣ 📜page.js                   ← Homepage (needs content)
- ┣ 📜not-found.jsx             ← Needs content
-
-📦components/
- ┗ 📂home/                     ← Needs content (Hero, FeaturedCategories, etc.)
+EmptyState Props:
+-----------------
+icon: ReactNode
+title: string
+description: string
+action: ReactNode
 
 ================================================================================
-NEXT STEPS (IN ORDER)
+PAGE PATTERNS
 ================================================================================
 
-1. ✅ COMPLETED: All base infrastructure
-   - Config files
-   - Styles
-   - Utils
-   - UI components
-   - Shared components
-   - Layout components
+1. STATIC PAGE WITH DATA
+   ----------------------
+   export const revalidate = 3600 // ISR: 1 hour
 
-2. 🔄 CURRENT: Build Root Layout
-   - app/layout.js (with Header/Footer)
-   - app/layout.module.css
+   export const metadata = {
+     title: 'Page Title',
+     description: 'Page description'
+   }
 
-3. TODO: Homepage Components (components/home/)
-   - Hero.jsx
-   - FeaturedCategories.jsx
-   - FeaturedProducts.jsx
-   - DeliveryShowcase.jsx
-   - AboutSection.jsx
-   - CTASection.jsx
-
-4. TODO: Homepage (app/page.js)
-   - Assemble all home components
-
-5. TODO: Product Pages
-   - app/products/page.jsx (all products)
-   - app/products/[category]/page.jsx
-   - app/products/[id]/page.jsx
-   - Product components
-
-6. TODO: Other Pages
-   - About, Contact, Delivery Gallery, Services
-
-7. TODO: API Routes
-   - app/api/inquiries/route.js
-   - app/api/revalidate/route.js
-
-================================================================================
-COMMON PATTERNS TO FOLLOW
-================================================================================
-
-1. SERVER COMPONENTS (default)
-   ---------------------------
    export default async function Page() {
      const data = await fetchData()
      return <Component data={data} />
    }
 
-2. CLIENT COMPONENTS (interactive)
-   -------------------------------
+2. DYNAMIC PAGE WITH PARAMS
+   -------------------------
+   export async function generateMetadata({ params }) {
+     const { id } = await params
+     const item = await getItem(id)
+     return { title: item.name }
+   }
+
+   export default async function Page({ params }) {
+     const { id } = await params
+     const item = await getItem(id)
+     if (!item) notFound()
+     return <Component item={item} />
+   }
+
+3. PAGE WITH SUSPENSE
+   -------------------
+   import { Suspense } from 'react'
+
+   async function DataComponent() {
+     const data = await fetchData()
+     return <ClientComponent data={data} />
+   }
+
+   export default function Page() {
+     return (
+       <Suspense fallback={<Loading />}>
+         <DataComponent />
+       </Suspense>
+     )
+   }
+
+4. CLIENT COMPONENT WITH REAL-TIME
+   --------------------------------
    'use client'
-   import { useState } from 'react'
-   
-   export default function Component() {
-     const [state, setState] = useState()
-     return <div>...</div>
+   import { useRealtimeProducts } from '@/utils/useRealtimeProducts'
+
+   export default function ProductsClient({ initialProducts }) {
+     const products = useRealtimeProducts(initialProducts)
+     return <ProductGrid products={products} />
    }
 
-3. METADATA FOR SEO
-   ----------------
-   export const metadata = {
-     title: 'Page Title | Noche Trading',
-     description: 'Page description'
-   }
-
-4. LOADING STATES
-   --------------
-   export default function Loading() {
-     return <Skeleton />
-   }
-
-5. ERROR HANDLING
-   --------------
-   export default function Error({ error, reset }) {
-     return <div>Error: {error.message}</div>
-   }
-
-6. ISR (Incremental Static Regeneration)
-   -------------------------------------
-   export const revalidate = 3600 // 1 hour
-
 ================================================================================
-STYLING RULES
+FOLDER STRUCTURE
 ================================================================================
 
-1. Use Tailwind for:
-   - Responsive design (md:w-1/2, lg:grid-cols-3)
-   - Layout (flex, grid, gap)
-   - Display utilities (hidden, block, etc.)
-
-2. Use CSS Modules for:
-   - Component-specific styles
-   - Colors, typography, custom designs
-   - Animations, transitions
-
-3. Pattern:
-   <div className={`${styles.card} md:w-1/2 lg:w-1/3`}>
-
-4. Always use CSS variables for colors/spacing:
-   background: var(--color-primary-main)
-   padding: var(--spacing-xl)
+📦 Noche_trading/
+├── 📂 app/
+│   ├── 📂 about/
+│   ├── 📂 api/
+│   │   ├── 📂 inquiries/
+│   │   └── 📂 revalidate/
+│   ├── 📂 contact/
+│   ├── 📂 delivery-gallery/
+│   ├── 📂 products/
+│   │   ├── 📂 category/
+│   │   │   └── 📂 [slug]/
+│   │   ├── 📂 components/
+│   │   ├── 📂 services/
+│   │   └── 📂 [id]/
+│   ├── 📂 services/
+│   ├── 📜 globals.css
+│   ├── 📜 layout.js
+│   ├── 📜 not-found.jsx
+│   └── 📜 page.js
+├── 📂 components/
+│   ├── 📂 home/
+│   ├── 📂 layout/
+│   ├── 📂 shared/
+│   └── 📂 ui/
+├── 📂 config/
+├── 📂 public/
+│   ├── 📂 icons/
+│   └── 📂 images/
+├── 📂 styles/
+├── 📂 utils/
+├── 📜 .env.local
+├── 📜 next.config.mjs
+└── 📜 package.json
 
 ================================================================================
-FILE NAMING CONVENTIONS
+ROUTES
 ================================================================================
-- Components: PascalCase.jsx (Button.jsx)
-- Styles: PascalCase.module.css (Button.module.css)
-- Utils: camelCase.js (formatters.js)
-- Config: camelCase.js (site.js)
-- Pages: page.jsx, layout.jsx, loading.jsx, not-found.jsx
 
-================================================================================
-IMPORT ALIASES
-================================================================================
-@/components/*    → components/
-@/config/*        → config/
-@/utils/*         → utils/
-@/styles/*        → styles/
-@/app/*           → app/
+/                           → Homepage
+/about                      → About page
+/products                   → All products (with search & filter)
+/products/category/[slug]   → Products by category
+/products/[id]              → Product detail
+/delivery-gallery           → Delivery proofs gallery
+/services                   → Services page
+/contact                    → Contact form
+/api/inquiries              → POST inquiry submission
+/api/revalidate             → POST revalidate cache
 
 ================================================================================
 NOTES FOR AI ASSISTANTS
 ================================================================================
 
-✅ ALL INFRASTRUCTURE IS COMPLETE
-✅ All design system variables are defined
-✅ All utility functions are ready to use
-✅ All UI components are built and tested
-✅ Supabase is configured (read-only)
+✅ Infrastructure complete
+✅ Homepage complete
+✅ Products pages complete (list, detail, category)
+✅ Real-time updates implemented
 
 🎯 FOCUS ON:
-- Building page layouts using existing components
-- Fetching data from Supabase
-- Using Tailwind for responsive design
-- Using CSS Modules for component styling
-- Following the existing patterns
+- Building remaining pages (About, Contact, Delivery, Services)
+- API routes for form submission
+- Using existing components and patterns
 
-⚠️ DO NOT:
-- Create new utility functions (use existing)
-- Redefine colors/spacing (use CSS variables)
-- Use TypeScript (project is JavaScript only)
-- Use inline styles (use CSS Modules + Tailwind)
-- Modify completed components unless necessary
+⚠️ IMPORTANT:
+- Use `const { id } = await params` for dynamic routes (Next.js 15/16)
+- Tailwind v4: Use @import 'tailwindcss' not @tailwind directives
+- React DevTools may cause Suspense errors - safe to ignore
 
 📋 WHEN BUILDING PAGES:
 1. Import existing components
@@ -600,6 +613,6 @@ NOTES FOR AI ASSISTANTS
 ================================================================================
 END OF REFERENCE DOCUMENT
 ================================================================================
-Version: 1.0
-Status: Infrastructure Complete ✅
-Next: Build app/layout.js
+Version: 2.0
+Status: Core Pages Complete ✅
+Next: About, Contact, Delivery Gallery, Services pages

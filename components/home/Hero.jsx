@@ -11,7 +11,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className={styles.imageWrapper}>
         <Image
-          src="/images/hero-bg.jpg"
+          src="https://placehold.co/1920x1080/1E40AF/FFFFFF/jpg?text=Noche+Trading"
           alt="Noche Trading - Building Materials"
           fill
           priority

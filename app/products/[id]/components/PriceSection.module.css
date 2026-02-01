@@ -1,0 +1,37 @@
+.priceSection {
+  padding: var(--spacing-xl);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--color-primary-main);
+}
+
+.label {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.price {
+  display: block;
+  font-size: var(--font-huge);
+  font-weight: var(--font-bold);
+  color: var(--color-primary-main);
+  line-height: var(--line-tight);
+  margin-bottom: var(--spacing-sm);
+}
+
+.note {
+  font-size: var(--font-xs);
+  color: var(--color-text-light);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .price {
+    font-size: var(--font-xxxl);
+  }
+}
