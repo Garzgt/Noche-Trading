@@ -1,0 +1,72 @@
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-base) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 300px;
+  max-width: 500px;
+  animation: slideInRight 0.3s ease;
+}
+
+.toast[data-type="success"] {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.toast[data-type="error"] {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.toast[data-type="warning"] {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.toast[data-type="info"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.message {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-md);
+  font-weight: var(--font-medium);
+}
+
+.closeButton {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: currentColor;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity var(--transition-normal);
+}
+
+.closeButton:hover {
+  opacity: 1;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

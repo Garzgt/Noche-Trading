@@ -1,0 +1,1156 @@
+================================================================================
+                    NOCHE TRADING WEBSITE - PROJECT BRIEF
+================================================================================
+
+PROJECT OVERVIEW
+----------------
+Building a Next.js 15 public-facing website for Noche Trading, a building 
+materials and maritime products distributor in the Philippines. This website 
+showcases products, displays delivery proofs, and allows customer inquiries.
+All data is synced from the same Supabase database used by the mobile admin app.
+
+================================================================================
+TECHNOLOGY STACK
+================================================================================
+Frontend:        Next.js 15 (App Router)
+Styling:         CSS Modules + CSS Variables
+Backend:         Supabase (PostgreSQL) - Read-only access
+Images:          Next.js Image Component + Supabase Storage
+Forms:           Server Actions + Email Service (Resend)
+Deployment:      Vercel
+Analytics:       Vercel Analytics (optional)
+Language:        JavaScript (not TypeScript)
+
+================================================================================
+DATABASE SCHEMA (READ-ONLY ACCESS)
+================================================================================
+
+TABLE: categories
+-----------------
+- id (UUID, PK)
+- name (VARCHAR, UNIQUE)
+- description (TEXT)
+- image_url (VARCHAR)
+- display_order (INTEGER)
+- is_active (BOOLEAN)                     ← Only show where is_active = true
+- created_at (TIMESTAMP)
+
+TABLE: products
+---------------
+- id (UUID, PK)
+- name (VARCHAR)
+- description (TEXT)
+- category_id (UUID, FK to categories)
+- base_price (DECIMAL)
+- specifications (JSONB)
+- stock_status (VARCHAR: in_stock, low_stock, out_of_stock)
+- sku (VARCHAR, UNIQUE)
+- created_at (TIMESTAMP)
+
+TABLE: product_images
+---------------------
+- id (UUID, PK)
+- product_id (UUID, FK to products)
+- image_url (VARCHAR)
+- display_order (INTEGER)
+- created_at (TIMESTAMP)
+
+TABLE: delivery_proofs
+----------------------
+- id (UUID, PK)
+- image_url (VARCHAR)
+- category_id (UUID, FK to categories)
+- location (VARCHAR)
+- delivery_date (DATE)
+- notes (TEXT)
+- display_order (INTEGER)
+- created_at (TIMESTAMP)
+
+TABLE: inquiries (NEW - Website only)
+--------------------------------------
+- id (UUID, PK)
+- name (VARCHAR)
+- email (VARCHAR)
+- phone (VARCHAR)
+- subject (VARCHAR)
+- message (TEXT)
+- product_id (UUID, FK to products) - optional
+- status (VARCHAR: new, read, replied)
+- created_at (TIMESTAMP)
+
+================================================================================
+WEBSITE FEATURES
+================================================================================
+
+PUBLIC PAGES
+------------
+✓ Homepage with hero, featured categories, products, delivery showcase
+✓ About Us page (company history, mission, why choose us)
+✓ Products catalog (list all products)
+✓ Products by category (dynamic route)
+✓ Product detail page (images, specs, pricing, inquiry CTA)
+✓ Delivery Gallery (public delivery proofs with category filter)
+✓ Contact page (form, map, contact info)
+✓ Services page (optional)
+
+USER CAPABILITIES
+-----------------
+✓ Browse products by category
+✓ Search products
+✓ View product details
+✓ View delivery proof gallery
+✓ Filter delivery proofs by category
+✓ Submit inquiry form
+✓ View contact information
+✓ See company location on map
+
+ADMIN CAPABILITIES (None - Read Only)
+--------------------------------------
+✗ No login/authentication
+✗ No content management (managed via mobile app)
+✗ No order placement
+✗ No shopping cart
+
+DATA FLOW
+---------
+Mobile App (Admin) → Supabase Database → Website (Read-only)
+
+================================================================================
+FOLDER STRUCTURE
+================================================================================
+
+noche-trading-website/
+│
+├── 📂 app/
+│   ├── 📜 layout.jsx                      # Root layout
+│   ├── 📜 layout.module.css
+│   ├── 📜 page.jsx                        # Homepage
+│   ├── 📜 page.module.css
+│   ├── 📜 globals.css                     # Global CSS + variables
+│   ├── 📜 not-found.jsx                   # 404 page
+│   ├── 📜 not-found.module.css
+│   │
+│   ├── 📂 about/
+│   │   ├── 📜 page.jsx
+│   │   ├── 📜 page.module.css
+│   │   ├── 📂 components/
+│   │   │   ├── 📜 CompanyHistory.jsx
+│   │   │   ├── 📜 CompanyHistory.module.css
+│   │   │   ├── 📜 MissionVision.jsx
+│   │   │   ├── 📜 MissionVision.module.css
+│   │   │   ├── 📜 WhyChooseUs.jsx
+│   │   │   └── 📜 WhyChooseUs.module.css
+│   │   └── 📂 services/
+│   │       └── 📜 aboutService.js
+│   │
+│   ├── 📂 products/
+│   │   ├── 📜 page.jsx                    # All products
+│   │   ├── 📜 page.module.css
+│   │   ├── 📜 loading.jsx
+│   │   ├── 📜 loading.module.css
+│   │   ├── 📂 components/
+│   │   │   ├── 📜 ProductCard.jsx
+│   │   │   ├── 📜 ProductCard.module.css
+│   │   │   ├── 📜 ProductGrid.jsx
+│   │   │   ├── 📜 ProductGrid.module.css
+│   │   │   ├── 📜 ProductFilter.jsx
+│   │   │   ├── 📜 ProductFilter.module.css
+│   │   │   ├── 📜 SearchBar.jsx
+│   │   │   └── 📜 SearchBar.module.css
+│   │   ├── 📂 services/
+│   │   │   └── 📜 productService.js
+│   │   ├── 📂 [category]/                 # /products/metal-roofing
+│   │   │   ├── 📜 page.jsx
+│   │   │   ├── 📜 page.module.css
+│   │   │   ├── 📂 components/
+│   │   │   │   ├── 📜 CategoryHeader.jsx
+│   │   │   │   └── 📜 CategoryHeader.module.css
+│   │   │   └── 📂 services/
+│   │   │       └── 📜 categoryService.js
+│   │   └── 📂 [id]/                       # /products/abc-123
+│   │       ├── 📜 page.jsx
+│   │       ├── 📜 page.module.css
+│   │       ├── 📂 components/
+│   │       │   ├── 📜 ImageGallery.jsx
+│   │       │   ├── 📜 ImageGallery.module.css
+│   │       │   ├── 📜 SpecsList.jsx
+│   │       │   ├── 📜 SpecsList.module.css
+│   │       │   ├── 📜 PriceSection.jsx
+│   │       │   ├── 📜 PriceSection.module.css
+│   │       │   ├── 📜 InquireButton.jsx
+│   │       │   └── 📜 InquireButton.module.css
+│   │       └── 📂 services/
+│   │           └── 📜 productDetailService.js
+│   │
+│   ├── 📂 delivery-gallery/
+│   │   ├── 📜 page.jsx
+│   │   ├── 📜 page.module.css
+│   │   ├── 📂 components/
+│   │   │   ├── 📜 DeliveryCard.jsx
+│   │   │   ├── 📜 DeliveryCard.module.css
+│   │   │   ├── 📜 DeliveryGrid.jsx
+│   │   │   ├── 📜 DeliveryGrid.module.css
+│   │   │   ├── 📜 CategoryFilter.jsx
+│   │   │   ├── 📜 CategoryFilter.module.css
+│   │   │   ├── 📜 Lightbox.jsx
+│   │   │   └── 📜 Lightbox.module.css
+│   │   └── 📂 services/
+│   │       └── 📜 deliveryService.js
+│   │
+│   ├── 📂 contact/
+│   │   ├── 📜 page.jsx
+│   │   ├── 📜 page.module.css
+│   │   ├── 📂 components/
+│   │   │   ├── 📜 ContactForm.jsx
+│   │   │   ├── 📜 ContactForm.module.css
+│   │   │   ├── 📜 ContactInfo.jsx
+│   │   │   ├── 📜 ContactInfo.module.css
+│   │   │   ├── 📜 GoogleMap.jsx
+│   │   │   └── 📜 GoogleMap.module.css
+│   │   └── 📂 services/
+│   │       └── 📜 contactService.js
+│   │
+│   ├── 📂 services/                       # Optional services page
+│   │   ├── 📜 page.jsx
+│   │   ├── 📜 page.module.css
+│   │   └── 📂 components/
+│   │       ├── 📜 ServiceCard.jsx
+│   │       └── 📜 ServiceCard.module.css
+│   │
+│   └── 📂 api/
+│       ├── 📂 inquiries/
+│       │   └── 📜 route.js                # POST /api/inquiries
+│       └── 📂 revalidate/
+│           └── 📜 route.js                # POST /api/revalidate
+│
+├── 📂 components/                          # Global reusable components
+│   ├── 📂 layout/
+│   │   ├── 📜 Header.jsx
+│   │   ├── 📜 Header.module.css
+│   │   ├── 📜 Footer.jsx
+│   │   ├── 📜 Footer.module.css
+│   │   ├── 📜 MobileMenu.jsx
+│   │   ├── 📜 MobileMenu.module.css
+│   │   ├── 📜 Breadcrumbs.jsx
+│   │   └── 📜 Breadcrumbs.module.css
+│   │
+│   ├── 📂 home/
+│   │   ├── 📜 Hero.jsx
+│   │   ├── 📜 Hero.module.css
+│   │   ├── 📜 FeaturedCategories.jsx
+│   │   ├── 📜 FeaturedCategories.module.css
+│   │   ├── 📜 FeaturedProducts.jsx
+│   │   ├── 📜 FeaturedProducts.module.css
+│   │   ├── 📜 DeliveryShowcase.jsx
+│   │   ├── 📜 DeliveryShowcase.module.css
+│   │   ├── 📜 AboutSection.jsx
+│   │   ├── 📜 AboutSection.module.css
+│   │   ├── 📜 CTASection.jsx
+│   │   └── 📜 CTASection.module.css
+│   │
+│   ├── 📂 ui/
+│   │   ├── 📜 Button.jsx
+│   │   ├── 📜 Button.module.css
+│   │   ├── 📜 Card.jsx
+│   │   ├── 📜 Card.module.css
+│   │   ├── 📜 Input.jsx
+│   │   ├── 📜 Input.module.css
+│   │   ├── 📜 Textarea.jsx
+│   │   ├── 📜 Textarea.module.css
+│   │   ├── 📜 Modal.jsx
+│   │   ├── 📜 Modal.module.css
+│   │   ├── 📜 Skeleton.jsx
+│   │   ├── 📜 Skeleton.module.css
+│   │   ├── 📜 Badge.jsx
+│   │   ├── 📜 Badge.module.css
+│   │   ├── 📜 EmptyState.jsx
+│   │   ├── 📜 EmptyState.module.css
+│   │   ├── 📜 Toast.jsx
+│   │   ├── 📜 Toast.module.css
+│   │   ├── 📜 LoadingSpinner.jsx
+│   │   └── 📜 LoadingSpinner.module.css
+│   │
+│   └── 📂 shared/
+│       ├── 📜 Logo.jsx                    # Text-based: NOCHE TRADING
+│       ├── 📜 Logo.module.css
+│       ├── 📜 PageTitle.jsx
+│       ├── 📜 PageTitle.module.css
+│       ├── 📜 SectionTitle.jsx
+│       ├── 📜 SectionTitle.module.css
+│       ├── 📜 Container.jsx
+│       └── 📜 Container.module.css
+│
+├── 📂 config/
+│   ├── 📜 supabase.js                     # Supabase client (read-only)
+│   ├── 📜 site.js                         # Site metadata
+│   └── 📜 navigation.js                   # Menu items
+│
+├── 📂 styles/
+│   ├── 📜 colors.css                      # CSS color variables
+│   ├── 📜 fonts.css                       # Font imports
+│   ├── 📜 spacing.css                     # Spacing variables
+│   └── 📜 animations.css                  # CSS animations
+│
+├── 📂 utils/
+│   ├── 📜 constants.js                    # App constants
+│   ├── 📜 formatters.js                   # formatPrice, formatDate
+│   ├── 📜 helpers.js                      # Helper functions
+│   ├── 📜 validation.js                   # Form validation
+│   └── 📜 email.js                        # Email service (Resend)
+│
+├── 📂 public/
+│   ├── 📂 images/
+│   │   ├── 📜 hero-bg.jpg
+│   │   ├── 📜 placeholder.png
+│   │   └── 📜 about-banner.jpg
+│   ├── 📂 icons/
+│   │   ├── 📜 favicon.ico
+│   │   ├── 📜 apple-touch-icon.png
+│   │   └── 📜 android-chrome-192x192.png
+│   └── 📜 robots.txt
+│
+├── 📜 .env.local
+├── 📜 .gitignore
+├── 📜 next.config.js
+├── 📜 package.json
+├── 📜 README.md
+└── 📜 jsconfig.json
+
+================================================================================
+DESIGN SYSTEM
+================================================================================
+
+BRAND IDENTITY
+--------------
+Company:   Noche Trading
+Industry:  Building Materials (Metal Roofing, Cladding, Marine Parts)
+Style:     Professional, Industrial, Trustworthy, Clean
+Users:     Potential customers, contractors, builders, homeowners
+
+COLOR PALETTE (Same as Mobile App)
+-----------------------------------
+Primary Colors:
+  Main Blue:      #1E40AF   (Headers, Primary Buttons, Links)
+  Light Blue:     #3B82F6   (Hover States, Active Elements)
+  Dark Blue:      #1E3A8A   (Navigation, Footer)
+  Soft Blue:      #DBEAFE   (Backgrounds, Highlights)
+
+Secondary Colors:
+  Amber:          #F59E0B   (Badges, CTAs, Accents)
+  Light Amber:    #FCD34D   (Hover States)
+  Dark Amber:     #D97706   (Active States)
+
+Status Colors:
+  Success Green:  #10B981   (In Stock)
+  Warning Amber:  #F59E0B   (Low Stock)
+  Error Red:      #EF4444   (Out of Stock, Errors)
+  Info Blue:      #3B82F6   (Information)
+
+Neutrals:
+  White:          #FFFFFF
+  Background:     #F8FAFC   (Light Gray)
+  Card:           #FFFFFF
+  Border:         #E2E8F0
+  Divider:        #CBD5E1
+  Placeholder:    #94A3B8
+  Text:           #334155   (Primary)
+  Text Light:     #64748B   (Secondary)
+  Text Dark:      #0F172A   (Headings)
+  Dark:           #1E293B
+  Black:          #000000
+
+TYPOGRAPHY
+----------
+Font Family:     System fonts (San Francisco, Segoe UI, Roboto)
+Font Sizes:
+  xs:    10px
+  sm:    12px
+  md:    14px
+  base:  16px
+  lg:    18px
+  xl:    20px
+  xxl:   24px
+  xxxl:  32px
+  huge:  48px
+
+Font Weights:
+  regular:   400
+  medium:    500
+  semibold:  600
+  bold:      700
+
+Line Heights:
+  tight:     1.2
+  normal:    1.5
+  relaxed:   1.75
+
+SPACING (Same as Mobile App)
+-----------------------------
+Base Units:
+  xs:    4px
+  sm:    8px
+  md:    12px
+  base:  16px
+  lg:    20px
+  xl:    24px
+  xxl:   32px
+  xxxl:  48px
+
+Border Radius:
+  sm:    4px
+  md:    8px
+  lg:    12px
+  xl:    16px
+  full:  9999px
+
+BREAKPOINTS (Responsive)
+------------------------
+mobile:     0px - 640px
+tablet:     641px - 1024px
+desktop:    1025px - 1280px
+wide:       1281px+
+
+Max Content Width: 1280px
+
+================================================================================
+KEY UI COMPONENTS
+================================================================================
+
+LAYOUT COMPONENTS
+-----------------
+✓ Sticky header with logo and navigation
+✓ Mobile hamburger menu
+✓ Breadcrumbs for navigation
+✓ Footer with links and contact info
+✓ Container (max-width wrapper)
+
+HOMEPAGE COMPONENTS
+-------------------
+✓ Hero section with background image
+✓ Featured categories grid
+✓ Featured products carousel
+✓ Delivery showcase gallery
+✓ About section (brief intro)
+✓ Call-to-action section
+
+PRODUCT COMPONENTS
+------------------
+✓ Product card (grid item)
+✓ Product grid/list layout
+✓ Category filter chips
+✓ Search bar
+✓ Image gallery/slider
+✓ Specifications table
+✓ Price display
+✓ "Inquire Now" button
+✓ Stock status badge
+
+DELIVERY GALLERY COMPONENTS
+---------------------------
+✓ Delivery proof card
+✓ Masonry/grid layout
+✓ Category filter
+✓ Lightbox viewer
+✓ Image zoom
+
+CONTACT COMPONENTS
+------------------
+✓ Contact form with validation
+✓ Contact info cards
+✓ Google Maps embed
+✓ Social media links
+
+UI PRIMITIVES
+-------------
+✓ Button (primary, secondary, outline variants)
+✓ Input (text, email, tel, textarea)
+✓ Card with shadow
+✓ Badge (status indicators)
+✓ Modal dialog
+✓ Toast notifications
+✓ Loading spinner
+✓ Skeleton loader
+✓ Empty state message
+
+================================================================================
+PAGES STRUCTURE
+================================================================================
+
+1. HOMEPAGE (/)
+   -------------
+   Sections:
+   - Hero (full-width image + tagline)
+   - Featured Categories (grid - 4 columns)
+   - Featured Products (carousel - 8 items)
+   - Delivery Showcase (latest 6 proofs)
+   - About Preview (company intro)
+   - CTA Section (contact us)
+   
+   Data Sources:
+   - categories (where is_active = true, limit 4)
+   - products (featured or recent, limit 8)
+   - delivery_proofs (latest 6)
+
+2. ABOUT US (/about)
+   -----------------
+   Sections:
+   - Page header
+   - Company History
+   - Mission & Vision
+   - Why Choose Us (3-4 points)
+   - Team (optional)
+   - CTA (contact us)
+   
+   Data Sources:
+   - Static content (hardcoded or CMS)
+
+3. PRODUCTS (/products)
+   --------------------
+   Features:
+   - Product grid (2-4 columns responsive)
+   - Category filter (horizontal chips)
+   - Search bar
+   - Pagination or infinite scroll
+   - Sort options (name, price, newest)
+   
+   Data Sources:
+   - products (all active)
+   - categories (for filter)
+
+4. PRODUCTS BY CATEGORY (/products/[category])
+   -------------------------------------------
+   Features:
+   - Category header with description
+   - Product grid filtered by category
+   - Search within category
+   - Breadcrumbs
+   
+   Data Sources:
+   - products (where category_id = [category])
+   - categories (single)
+
+5. PRODUCT DETAIL (/products/[id])
+   -------------------------------
+   Sections:
+   - Image gallery (main + thumbnails)
+   - Product title, SKU, price
+   - Stock status badge
+   - Description
+   - Specifications table (from JSONB)
+   - "Inquire Now" button
+   - Related products
+   
+   Data Sources:
+   - products (single)
+   - product_images (all for this product)
+   - products (related by category, limit 4)
+
+6. DELIVERY GALLERY (/delivery-gallery)
+   ------------------------------------
+   Features:
+   - Masonry/grid layout
+   - Category filter (horizontal chips)
+   - Lightbox viewer (swipe between images)
+   - Location and date display
+   - Infinite scroll or pagination
+   
+   Data Sources:
+   - delivery_proofs (all)
+   - categories (for filter)
+
+7. CONTACT (/contact)
+   ------------------
+   Sections:
+   - Page header
+   - Contact form (name, email, phone, subject, message)
+   - Contact information (phone, email, address, hours)
+   - Google Maps embed
+   - Social media links
+   
+   Data Sources:
+   - Form submission → inquiries table
+   - Static contact info
+
+8. SERVICES (/services) - Optional
+   --------------------------------
+   Sections:
+   - Page header
+   - Services grid (delivery, installation, custom)
+   - Service descriptions
+   - CTA
+   
+   Data Sources:
+   - Static content
+
+9. 404 PAGE (/not-found)
+   ---------------------
+   Sections:
+   - Error message
+   - Illustration
+   - Back to home button
+   - Popular links
+
+================================================================================
+DATA FETCHING PATTERNS
+================================================================================
+
+SERVER COMPONENTS (Default)
+----------------------------
+Use for: All pages, most components
+Pattern: async function, direct Supabase query
+
+Example:
+```javascript
+// app/products/page.jsx
+import { getProducts } from './services/productService'
+
+export default async function ProductsPage() {
+  const products = await getProducts()
+  
+  return <ProductGrid products={products} />
+}
+
+CLIENT COMPONENTS
+Use for: Interactive components (filters, search, forms)
+Mark with: 'use client'
+
+Example:
+
+JavaScript
+
+'use client'
+import { useState } from 'react'
+
+export default function ProductFilter({ onFilterChange }) {
+  const [category, setCategory] = useState(null)
+  // ...
+}
+INCREMENTAL STATIC REGENERATION (ISR)
+Use for: Product pages, category pages
+Pattern: export const revalidate = seconds
+
+Example:
+
+JavaScript
+
+// app/products/page.jsx
+export const revalidate = 3600 // Revalidate every hour
+
+export default async function ProductsPage() {
+  const products = await getProducts()
+  return <ProductGrid products={products} />
+}
+DYNAMIC METADATA
+Use for: SEO on product/category pages
+Pattern: export async function generateMetadata
+
+Example:
+
+JavaScript
+
+// app/products/[id]/page.jsx
+export async function generateMetadata({ params }) {
+  const product = await getProduct(params.id)
+  
+  return {
+    title: `${product.name} | Noche Trading`,
+    description: product.description,
+    openGraph: {
+      images: [product.images[0]?.image_url],
+    },
+  }
+}
+================================================================================
+SUPABASE INTEGRATION
+SUPABASE CLIENT SETUP
+File: config/supabase.js
+
+JavaScript
+
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+)
+ENVIRONMENT VARIABLES
+File: .env.local
+
+text
+
+NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+RESEND_API_KEY=your-resend-key
+NEXT_PUBLIC_SITE_URL=https://nochetrading.com
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your-maps-key
+QUERY PATTERNS
+Get All Products:
+
+JavaScript
+
+const { data } = await supabase
+  .from('products')
+  .select(`
+    *,
+    category:categories(*),
+    images:product_images(*)
+  `)
+  .eq('categories.is_active', true)
+  .order('created_at', { ascending: false })
+Get Product by ID:
+
+JavaScript
+
+const { data } = await supabase
+  .from('products')
+  .select(`
+    *,
+    category:categories(*),
+    images:product_images(*)
+  `)
+  .eq('id', productId)
+  .single()
+Get Products by Category:
+
+JavaScript
+
+const { data } = await supabase
+  .from('products')
+  .select(`
+    *,
+    images:product_images(*)
+  `)
+  .eq('category_id', categoryId)
+Get Delivery Proofs:
+
+JavaScript
+
+const { data } = await supabase
+  .from('delivery_proofs')
+  .select(`
+    *,
+    category:categories(id, name)
+  `)
+  .order('delivery_date', { ascending: false })
+RLS POLICIES (Already set in mobile app setup)
+categories: Public read access
+products: Public read access
+product_images: Public read access
+delivery_proofs: Public read access
+================================================================================
+FORM HANDLING
+CONTACT FORM SUBMISSION
+File: app/contact/services/contactService.js
+
+Server Action Pattern:
+
+JavaScript
+
+'use server'
+import { supabase } from '@/config/supabase'
+import { sendEmail } from '@/utils/email'
+
+export async function submitInquiry(formData) {
+  // Validate
+  const data = {
+    name: formData.get('name'),
+    email: formData.get('email'),
+    phone: formData.get('phone'),
+    subject: formData.get('subject'),
+    message: formData.get('message'),
+  }
+  
+  // Save to Supabase
+  const { error } = await supabase
+    .from('inquiries')
+    .insert(data)
+  
+  if (error) throw error
+  
+  // Send email notification
+  await sendEmail({
+    to: 'admin@nochetrading.com',
+    subject: `New Inquiry: ${data.subject}`,
+    html: `<p>From: ${data.name} (${data.email})</p><p>${data.message}</p>`
+  })
+  
+  return { success: true }
+}
+EMAIL SERVICE (RESEND)
+File: utils/email.js
+
+JavaScript
+
+import { Resend } from 'resend'
+
+const resend = new Resend(process.env.RESEND_API_KEY)
+
+export async function sendEmail({ to, subject, html }) {
+  await resend.emails.send({
+    from: 'Noche Trading <noreply@nochetrading.com>',
+    to,
+    subject,
+    html,
+  })
+}
+================================================================================
+SEO OPTIMIZATION
+METADATA (Root Layout)
+File: app/layout.jsx
+
+JavaScript
+
+export const metadata = {
+  title: {
+    default: 'Noche Trading | Building Materials & Maritime Products',
+    template: '%s | Noche Trading'
+  },
+  description: 'Leading supplier of metal roofing, cladding, and maritime products in the Philippines.',
+  keywords: ['building materials', 'metal roofing', 'Philippines', 'construction'],
+  openGraph: {
+    type: 'website',
+    locale: 'en_PH',
+    url: 'https://nochetrading.com',
+    siteName: 'Noche Trading',
+  }
+}
+SITEMAP
+File: app/sitemap.js
+
+JavaScript
+
+export default async function sitemap() {
+  const products = await getProducts()
+  
+  return [
+    { url: 'https://nochetrading.com', lastModified: new Date() },
+    { url: 'https://nochetrading.com/about', lastModified: new Date() },
+    { url: 'https://nochetrading.com/products', lastModified: new Date() },
+    ...products.map(product => ({
+      url: `https://nochetrading.com/products/${product.id}`,
+      lastModified: new Date(product.updated_at),
+    }))
+  ]
+}
+ROBOTS.TXT
+File: public/robots.txt
+
+text
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nochetrading.com/sitemap.xml
+================================================================================
+PERFORMANCE OPTIMIZATION
+IMAGE OPTIMIZATION
+Use Next.js Image component:
+
+React
+
+import Image from 'next/image'
+
+<Image
+  src={product.images[0].image_url}
+  alt={product.name}
+  width={800}
+  height={600}
+  placeholder="blur"
+  blurDataURL={product.thumbnail}
+  priority={index < 4} // Priority for first 4 images
+/>
+LAZY LOADING
+Use Suspense for slow components:
+
+React
+
+import { Suspense } from 'react'
+
+<Suspense fallback={<ProductSkeleton />}>
+  <ProductGrid />
+</Suspense>
+CACHING STRATEGY
+Static Pages: Pre-rendered at build time
+Product Pages: ISR with 1 hour revalidation
+Delivery Gallery: ISR with 30 minutes revalidation
+Images: Cached by Next.js Image component
+API Routes: Cache headers set to 1 hour
+================================================================================
+DEPLOYMENT
+VERCEL DEPLOYMENT
+Connect GitHub repository to Vercel
+Set environment variables in Vercel dashboard
+Deploy automatically on git push
+Build Command: next build
+Output Directory: .next
+Install Command: npm install
+
+ENVIRONMENT VARIABLES (Vercel)
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+RESEND_API_KEY
+NEXT_PUBLIC_SITE_URL
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+
+CUSTOM DOMAIN
+Add custom domain in Vercel:
+nochetrading.com → Vercel project
+
+ANALYTICS
+Add Vercel Analytics (optional):
+npm install @vercel/analytics
+
+================================================================================
+STYLING SYSTEM
+CSS MODULES PATTERN
+Each component has its own CSS file:
+
+Component:
+
+React
+
+// components/ui/Button.jsx
+import styles from './Button.module.css'
+
+export default function Button({ children, variant = 'primary' }) {
+  return (
+    <button className={styles.button} data-variant={variant}>
+      {children}
+    </button>
+  )
+}
+Styles:
+
+CSS
+
+/* components/ui/Button.module.css */
+.button {
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button[data-variant="primary"] {
+  background: var(--color-primary-main);
+  color: var(--color-white);
+}
+
+.button[data-variant="primary"]:hover {
+  background: var(--color-primary-light);
+}
+GLOBAL STYLES
+File: app/globals.css
+
+CSS
+
+@import '../styles/colors.css';
+@import '../styles/fonts.css';
+@import '../styles/spacing.css';
+@import '../styles/animations.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+CSS VARIABLES
+File: styles/colors.css
+
+CSS
+
+:root {
+  --color-primary-main: #1E40AF;
+  --color-primary-light: #3B82F6;
+  --color-primary-dark: #1E3A8A;
+  --color-primary-soft: #DBEAFE;
+  --color-secondary-main: #F59E0B;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-text: #334155;
+  --color-text-light: #64748B;
+  --color-background: #F8FAFC;
+  --color-border: #E2E8F0;
+}
+File: styles/spacing.css
+
+CSS
+
+:root {
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-base: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-xxxl: 48px;
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+}
+RESPONSIVE UTILITIES
+File: styles/responsive.css
+
+CSS
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-base);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 641px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .grid-2 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+================================================================================
+ACCESSIBILITY
+ARIA LABELS
+All images have alt text
+All buttons have aria-label if no text
+All forms have proper labels
+Keyboard navigation supported
+SEMANTIC HTML
+Use <header>, <nav>, <main>, <footer>
+Use <h1> to <h6> in proper hierarchy
+Use <article> for product cards
+Use <section> for page sections
+FOCUS STATES
+All interactive elements have visible focus states:
+
+CSS
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary-main);
+  outline-offset: 2px;
+}
+COLOR CONTRAST
+All text meets WCAG AA standards:
+
+Normal text: 4.5:1 contrast ratio
+Large text: 3:1 contrast ratio
+================================================================================
+TESTING CHECKLIST
+FUNCTIONALITY
+☐ All pages load without errors
+☐ Navigation works on all pages
+☐ Product filtering works
+☐ Product search works
+☐ Contact form submits successfully
+☐ Email notifications sent
+☐ Images load from Supabase Storage
+☐ Lightbox viewer works
+☐ Mobile menu works
+
+PERFORMANCE
+☐ Lighthouse score > 90
+☐ First Contentful Paint < 1.5s
+☐ Time to Interactive < 3s
+☐ Images optimized and lazy loaded
+☐ No layout shift (CLS < 0.1)
+
+SEO
+☐ Meta tags on all pages
+☐ Open Graph images set
+☐ Sitemap.xml generated
+☐ Robots.txt configured
+☐ Structured data added (optional)
+
+RESPONSIVE
+☐ Mobile (< 640px) works
+☐ Tablet (641-1024px) works
+☐ Desktop (> 1024px) works
+☐ Touch interactions work
+☐ Hamburger menu works on mobile
+
+CROSS-BROWSER
+☐ Chrome/Edge
+☐ Firefox
+☐ Safari
+☐ Mobile Safari (iOS)
+☐ Mobile Chrome (Android)
+
+ACCESSIBILITY
+☐ Keyboard navigation works
+☐ Screen reader friendly
+☐ Focus states visible
+☐ Color contrast passes
+☐ Alt text on all images
+
+================================================================================
+USAGE INSTRUCTIONS
+To use this brief in a new chat:
+
+Copy this entire ASCII block
+Paste at the start of new conversation
+Add your specific question
+Examples:
+
+"Build the Homepage with all sections"
+"Create the Product Detail page"
+"Build the Contact Form with email integration"
+"Create the Delivery Gallery with Lightbox"
+================================================================================
+MAINTENANCE
+CONTENT UPDATES
+All content is managed via the mobile admin app:
+
+Add/edit products → automatically appears on website
+Upload delivery proofs → synced to gallery
+Update categories → reflected in navigation/filters
+MANUAL UPDATES NEEDED
+About Us page content
+Contact information
+Services page content
+Homepage hero text/images
+HOW TO UPDATE
+Edit relevant page component file
+Git commit and push
+Vercel auto-deploys
+MONITORING
+Vercel Analytics for traffic
+Vercel Logs for errors
+Supabase Dashboard for database queries
+================================================================================
+END OF PROJECT BRIEF - VERSION 1.0
+Last Updated: January 2026
+Status: Ready to Build ✅

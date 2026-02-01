@@ -1,0 +1,605 @@
+================================================================================
+                    NOCHE TRADING WEBSITE - IMPLEMENTATION GUIDE
+                    Reference Document for AI Assistants
+================================================================================
+
+PROJECT STATUS: Components Layer Complete ✅
+LAST UPDATED: [Current Date]
+NEXT STEP: Build app/layout.js (Root Layout)
+
+================================================================================
+TECHNOLOGY STACK
+================================================================================
+- Next.js 15 (App Router)
+- Tailwind CSS v4 (responsive design)
+- CSS Modules (component styling)
+- Supabase (read-only database)
+- JavaScript (NO TypeScript)
+
+================================================================================
+COMPLETED COMPONENTS & FILES
+================================================================================
+
+1. CONFIG FILES (config/)
+   ----------------------
+   ✅ config/supabase.js          - Supabase client setup
+   ✅ config/site.js               - Site metadata & contact info
+   ✅ config/navigation.js         - Menu items (mainNavigation, footerNavigation)
+
+2. STYLES (styles/)
+   ----------------
+   ✅ styles/colors.css            - CSS color variables
+   ✅ styles/spacing.css           - Spacing, radius, shadows
+   ✅ styles/fonts.css             - Typography variables
+   ✅ styles/animations.css        - Keyframes & animation classes
+
+3. UTILITIES (utils/)
+   ------------------
+   ✅ utils/constants.js           - Stock status, pagination, revalidation times
+   ✅ utils/formatters.js          - formatPrice(), formatDate(), formatPhone()
+   ✅ utils/helpers.js             - cn(), slugify(), getImageUrl(), debounce()
+   ✅ utils/validation.js          - Form validation, email/phone validators
+   ✅ utils/email.js               - Resend email service (server-side only)
+
+4. UI COMPONENTS (components/ui/)
+   -------------------------------
+   ✅ Button.jsx + .module.css     - Variants: primary, secondary, outline, ghost, danger
+   ✅ Card.jsx + .module.css       - Variants: default, outlined, elevated
+   ✅ Input.jsx + .module.css      - Text input with label, error, helper
+   ✅ Textarea.jsx + .module.css   - Multiline input
+   ✅ Badge.jsx + .module.css      - Status badges (success, warning, error, info)
+   ✅ Modal.jsx + .module.css      - Dialog with overlay (client component)
+   ✅ Skeleton.jsx + .module.css   - Loading placeholder
+   ✅ EmptyState.jsx + .module.css - No data message
+   ✅ Toast.jsx + .module.css      - Notifications (client component)
+   ✅ LoadingSpinner.jsx + .module.css - Spinning loader
+
+5. SHARED COMPONENTS (components/shared/)
+   ---------------------------------------
+   ✅ Logo.jsx + .module.css       - "NOCHE TRADING" text logo
+   ✅ Container.jsx + .module.css  - Max-width wrapper (default/narrow/wide/full)
+   ✅ PageTitle.jsx + .module.css  - H1 page heading with subtitle
+   ✅ SectionTitle.jsx + .module.css - H2 section heading with variants
+
+6. LAYOUT COMPONENTS (components/layout/)
+   ---------------------------------------
+   ✅ Header.jsx + .module.css     - Sticky header with nav (client component)
+   ✅ MobileMenu.jsx + .module.css - Slide-in menu (client component)
+   ✅ Footer.jsx + .module.css     - Multi-column footer
+   ✅ Breadcrumbs.jsx + .module.css - Navigation trail
+
+7. GLOBAL STYLES
+   -------------
+   ✅ app/globals.css              - Imports all styles + Tailwind v4
+
+================================================================================
+ENVIRONMENT VARIABLES (.env.local)
+================================================================================
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+# RESEND_API_KEY=your_key (add later for email)
+# NEXT_PUBLIC_SITE_URL=https://nochetrading.com (add for production)
+
+================================================================================
+KEY DESIGN SYSTEM REFERENCE
+================================================================================
+
+COLOR VARIABLES (from styles/colors.css)
+-----------------------------------------
+Primary:
+  --color-primary-main: #1E40AF
+  --color-primary-light: #3B82F6
+  --color-primary-dark: #1E3A8A
+  --color-primary-soft: #DBEAFE
+
+Secondary:
+  --color-secondary-main: #F59E0B
+  --color-secondary-light: #FCD34D
+  --color-secondary-dark: #D97706
+
+Status:
+  --color-success: #10B981
+  --color-warning: #F59E0B
+  --color-error: #EF4444
+  --color-info: #3B82F6
+
+Neutrals:
+  --color-white: #FFFFFF
+  --color-background: #F8FAFC
+  --color-card: #FFFFFF
+  --color-border: #E2E8F0
+  --color-text: #334155
+  --color-text-light: #64748B
+  --color-text-dark: #0F172A
+
+SPACING (from styles/spacing.css)
+---------------------------------
+  --spacing-xs: 4px
+  --spacing-sm: 8px
+  --spacing-md: 12px
+  --spacing-base: 16px
+  --spacing-lg: 20px
+  --spacing-xl: 24px
+  --spacing-xxl: 32px
+  --spacing-xxxl: 48px
+
+BORDER RADIUS
+-------------
+  --radius-sm: 4px
+  --radius-md: 8px
+  --radius-lg: 12px
+  --radius-full: 9999px
+
+SHADOWS
+-------
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05)
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1)
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1)
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1)
+
+FONT SIZES (from styles/fonts.css)
+----------------------------------
+  --font-xs: 10px
+  --font-sm: 12px
+  --font-md: 14px
+  --font-base: 16px
+  --font-lg: 18px
+  --font-xl: 20px
+  --font-xxl: 24px
+  --font-xxxl: 32px
+  --font-huge: 48px
+
+TAILWIND BREAKPOINTS
+--------------------
+  sm:  640px  (tablet)
+  md:  768px  (desktop)
+  lg:  1024px (large desktop)
+  xl:  1280px (wide desktop)
+
+================================================================================
+USAGE PATTERNS
+================================================================================
+
+1. IMPORTING COMPONENTS
+   --------------------
+   import Button from '@/components/ui/Button'
+   import Container from '@/components/shared/Container'
+   import Header from '@/components/layout/Header'
+
+2. USING SUPABASE
+   --------------
+   import { supabase } from '@/config/supabase'
+   
+   const { data } = await supabase
+     .from('products')
+     .select('*')
+     .eq('category_id', categoryId)
+
+3. FORMATTING DATA
+   ---------------
+   import { formatPrice, formatDate } from '@/utils/formatters'
+   
+   formatPrice(1250.50)        // "₱1,250.50"
+   formatDate('2025-01-15')    // "January 15, 2025"
+
+4. VALIDATION
+   ----------
+   import { validateContactForm } from '@/utils/validation'
+   
+   const { isValid, errors } = validateContactForm({
+     name: 'John',
+     email: 'john@email.com',
+     message: 'Hello'
+   })
+
+5. HELPER FUNCTIONS
+   ----------------
+   import { cn, slugify, getImageUrl } from '@/utils/helpers'
+   
+   cn('class1', condition && 'class2')  // Combine classes
+   slugify('Metal Roofing')             // "metal-roofing"
+   getImageUrl(url, fallback)           // URL with fallback
+
+6. CONSTANTS
+   ---------
+   import { STOCK_STATUS, STOCK_STATUS_LABELS } from '@/utils/constants'
+   
+   STOCK_STATUS.IN_STOCK                    // "in_stock"
+   STOCK_STATUS_LABELS[STOCK_STATUS.IN_STOCK] // "In Stock"
+
+7. TAILWIND + CSS MODULES PATTERN
+   -------------------------------
+   import styles from './Component.module.css'
+   
+   <div className={`${styles.card} md:w-1/2 lg:w-1/3`}>
+     {/* Tailwind for responsive, CSS Module for styling */}
+   </div>
+
+8. CLIENT COMPONENTS (when needed)
+   -------------------------------
+   'use client'  // Add at top of file
+   
+   import { useState } from 'react'
+   
+   export default function Component() {
+     const [state, setState] = useState(false)
+     // ...
+   }
+
+================================================================================
+DATABASE SCHEMA (Supabase - READ ONLY)
+================================================================================
+
+TABLE: categories
+-----------------
+- id (UUID, PK)
+- name (VARCHAR)
+- description (TEXT)
+- image_url (VARCHAR)
+- display_order (INTEGER)
+- is_active (BOOLEAN)          ← Filter: WHERE is_active = true
+- created_at (TIMESTAMP)
+
+TABLE: products
+---------------
+- id (UUID, PK)
+- name (VARCHAR)
+- description (TEXT)
+- category_id (UUID, FK)
+- base_price (DECIMAL)
+- specifications (JSONB)       ← Parse as JSON object
+- stock_status (VARCHAR)       ← "in_stock", "low_stock", "out_of_stock"
+- sku (VARCHAR)
+- created_at (TIMESTAMP)
+
+TABLE: product_images
+---------------------
+- id (UUID, PK)
+- product_id (UUID, FK)
+- image_url (VARCHAR)
+- display_order (INTEGER)      ← Sort by this
+- created_at (TIMESTAMP)
+
+TABLE: delivery_proofs
+----------------------
+- id (UUID, PK)
+- image_url (VARCHAR)
+- category_id (UUID, FK)
+- location (VARCHAR)
+- delivery_date (DATE)
+- notes (TEXT)
+- display_order (INTEGER)
+- created_at (TIMESTAMP)
+
+TABLE: inquiries (website only)
+-------------------------------
+- id (UUID, PK)
+- name (VARCHAR)
+- email (VARCHAR)
+- phone (VARCHAR)
+- subject (VARCHAR)
+- message (TEXT)
+- product_id (UUID, FK) - nullable
+- status (VARCHAR)             ← "new", "read", "replied"
+- created_at (TIMESTAMP)
+
+COMMON QUERY PATTERNS
+---------------------
+// Get all active categories
+const { data } = await supabase
+  .from('categories')
+  .select('*')
+  .eq('is_active', true)
+  .order('display_order')
+
+// Get products with images and category
+const { data } = await supabase
+  .from('products')
+  .select(`
+    *,
+    category:categories(*),
+    images:product_images(*)
+  `)
+  .eq('categories.is_active', true)
+
+// Get single product
+const { data } = await supabase
+  .from('products')
+  .select(`
+    *,
+    category:categories(*),
+    images:product_images(*)
+  `)
+  .eq('id', productId)
+  .single()
+
+// Get delivery proofs with category
+const { data } = await supabase
+  .from('delivery_proofs')
+  .select(`
+    *,
+    category:categories(id, name)
+  `)
+  .order('delivery_date', { ascending: false })
+
+================================================================================
+SITE CONFIGURATION (config/site.js)
+================================================================================
+siteConfig.name             // "Noche Trading"
+siteConfig.description      // Company description
+siteConfig.contact.phone    // Phone number
+siteConfig.contact.email    // Email
+siteConfig.contact.address  // Physical address
+siteConfig.social.facebook  // Social media links
+siteConfig.social.instagram
+
+================================================================================
+NAVIGATION (config/navigation.js)
+================================================================================
+mainNavigation = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Products', href: '/products' },
+  { label: 'Delivery Gallery', href: '/delivery-gallery' },
+  { label: 'Services', href: '/services' },
+  { label: 'Contact', href: '/contact' }
+]
+
+footerNavigation = {
+  company: [...],
+  products: [...],
+  legal: [...]
+}
+
+================================================================================
+COMPONENT API REFERENCE
+================================================================================
+
+Button Props:
+-------------
+variant: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+size: 'sm' | 'md' | 'lg'
+fullWidth: boolean
+loading: boolean
+disabled: boolean
+onClick: function
+
+Card Props:
+-----------
+variant: 'default' | 'outlined' | 'elevated'
+padding: 'none' | 'sm' | 'md' | 'lg'
+hoverable: boolean
+clickable: boolean
+onClick: function
+
+Input Props:
+------------
+label: string
+type: 'text' | 'email' | 'tel' | 'number'
+name: string
+value: string
+error: string
+helperText: string
+required: boolean
+disabled: boolean
+onChange: function
+
+Badge Props:
+------------
+variant: 'default' | 'primary' | 'success' | 'warning' | 'error' | 'info'
+size: 'sm' | 'md' | 'lg'
+
+Modal Props:
+------------
+isOpen: boolean
+onClose: function
+title: string
+size: 'sm' | 'md' | 'lg' | 'xl'
+showCloseButton: boolean
+
+Logo Props:
+-----------
+variant: 'default' | 'light' | 'dark'
+size: 'sm' | 'md' | 'lg' | 'xl'
+href: string
+
+Container Props:
+----------------
+size: 'default' | 'narrow' | 'wide' | 'full'
+padding: boolean
+
+PageTitle Props:
+----------------
+subtitle: string
+align: 'left' | 'center' | 'right'
+
+SectionTitle Props:
+-------------------
+subtitle: string
+align: 'left' | 'center' | 'right'
+variant: 'default' | 'primary' | 'accent' | 'light' | 'underline'
+
+Breadcrumbs Props:
+------------------
+items: [{ label: string, href: string }]
+
+================================================================================
+FOLDER STRUCTURE STILL NEEDED
+================================================================================
+
+📦app/
+ ┣ 📂about/                    ← Needs content
+ ┣ 📂contact/                  ← Needs content
+ ┣ 📂delivery-gallery/         ← Needs content
+ ┣ 📂products/                 ← Needs content
+ ┣ 📂services/                 ← Needs content
+ ┣ 📂api/
+ ┃ ┣ 📂inquiries/              ← Needs route handler
+ ┃ ┗ 📂revalidate/             ← Needs route handler
+ ┣ 📜layout.js                 ← NEXT TO BUILD
+ ┣ 📜page.js                   ← Homepage (needs content)
+ ┣ 📜not-found.jsx             ← Needs content
+
+📦components/
+ ┗ 📂home/                     ← Needs content (Hero, FeaturedCategories, etc.)
+
+================================================================================
+NEXT STEPS (IN ORDER)
+================================================================================
+
+1. ✅ COMPLETED: All base infrastructure
+   - Config files
+   - Styles
+   - Utils
+   - UI components
+   - Shared components
+   - Layout components
+
+2. 🔄 CURRENT: Build Root Layout
+   - app/layout.js (with Header/Footer)
+   - app/layout.module.css
+
+3. TODO: Homepage Components (components/home/)
+   - Hero.jsx
+   - FeaturedCategories.jsx
+   - FeaturedProducts.jsx
+   - DeliveryShowcase.jsx
+   - AboutSection.jsx
+   - CTASection.jsx
+
+4. TODO: Homepage (app/page.js)
+   - Assemble all home components
+
+5. TODO: Product Pages
+   - app/products/page.jsx (all products)
+   - app/products/[category]/page.jsx
+   - app/products/[id]/page.jsx
+   - Product components
+
+6. TODO: Other Pages
+   - About, Contact, Delivery Gallery, Services
+
+7. TODO: API Routes
+   - app/api/inquiries/route.js
+   - app/api/revalidate/route.js
+
+================================================================================
+COMMON PATTERNS TO FOLLOW
+================================================================================
+
+1. SERVER COMPONENTS (default)
+   ---------------------------
+   export default async function Page() {
+     const data = await fetchData()
+     return <Component data={data} />
+   }
+
+2. CLIENT COMPONENTS (interactive)
+   -------------------------------
+   'use client'
+   import { useState } from 'react'
+   
+   export default function Component() {
+     const [state, setState] = useState()
+     return <div>...</div>
+   }
+
+3. METADATA FOR SEO
+   ----------------
+   export const metadata = {
+     title: 'Page Title | Noche Trading',
+     description: 'Page description'
+   }
+
+4. LOADING STATES
+   --------------
+   export default function Loading() {
+     return <Skeleton />
+   }
+
+5. ERROR HANDLING
+   --------------
+   export default function Error({ error, reset }) {
+     return <div>Error: {error.message}</div>
+   }
+
+6. ISR (Incremental Static Regeneration)
+   -------------------------------------
+   export const revalidate = 3600 // 1 hour
+
+================================================================================
+STYLING RULES
+================================================================================
+
+1. Use Tailwind for:
+   - Responsive design (md:w-1/2, lg:grid-cols-3)
+   - Layout (flex, grid, gap)
+   - Display utilities (hidden, block, etc.)
+
+2. Use CSS Modules for:
+   - Component-specific styles
+   - Colors, typography, custom designs
+   - Animations, transitions
+
+3. Pattern:
+   <div className={`${styles.card} md:w-1/2 lg:w-1/3`}>
+
+4. Always use CSS variables for colors/spacing:
+   background: var(--color-primary-main)
+   padding: var(--spacing-xl)
+
+================================================================================
+FILE NAMING CONVENTIONS
+================================================================================
+- Components: PascalCase.jsx (Button.jsx)
+- Styles: PascalCase.module.css (Button.module.css)
+- Utils: camelCase.js (formatters.js)
+- Config: camelCase.js (site.js)
+- Pages: page.jsx, layout.jsx, loading.jsx, not-found.jsx
+
+================================================================================
+IMPORT ALIASES
+================================================================================
+@/components/*    → components/
+@/config/*        → config/
+@/utils/*         → utils/
+@/styles/*        → styles/
+@/app/*           → app/
+
+================================================================================
+NOTES FOR AI ASSISTANTS
+================================================================================
+
+✅ ALL INFRASTRUCTURE IS COMPLETE
+✅ All design system variables are defined
+✅ All utility functions are ready to use
+✅ All UI components are built and tested
+✅ Supabase is configured (read-only)
+
+🎯 FOCUS ON:
+- Building page layouts using existing components
+- Fetching data from Supabase
+- Using Tailwind for responsive design
+- Using CSS Modules for component styling
+- Following the existing patterns
+
+⚠️ DO NOT:
+- Create new utility functions (use existing)
+- Redefine colors/spacing (use CSS variables)
+- Use TypeScript (project is JavaScript only)
+- Use inline styles (use CSS Modules + Tailwind)
+- Modify completed components unless necessary
+
+📋 WHEN BUILDING PAGES:
+1. Import existing components
+2. Fetch data with Supabase
+3. Use formatters for display
+4. Apply Tailwind for responsive layout
+5. Use CSS Modules for custom styling
+
+================================================================================
+END OF REFERENCE DOCUMENT
+================================================================================
+Version: 1.0
+Status: Infrastructure Complete ✅
+Next: Build app/layout.js

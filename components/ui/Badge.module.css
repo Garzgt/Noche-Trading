@@ -1,0 +1,55 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* Variants */
+.badge[data-variant="default"] {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.badge[data-variant="primary"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.badge[data-variant="success"] {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.badge[data-variant="warning"] {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge[data-variant="error"] {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge[data-variant="info"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+/* Sizes */
+.badge[data-size="sm"] {
+  padding: 2px var(--spacing-sm);
+  font-size: var(--font-xs);
+}
+
+.badge[data-size="md"] {
+  padding: 4px var(--spacing-md);
+  font-size: var(--font-sm);
+}
+
+.badge[data-size="lg"] {
+  padding: var(--spacing-sm) var(--spacing-base);
+  font-size: var(--font-md);
+}

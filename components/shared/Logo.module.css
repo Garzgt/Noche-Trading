@@ -1,0 +1,51 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-weight: var(--font-bold);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.text {
+  color: var(--color-primary-main);
+}
+
+.accent {
+  color: var(--color-secondary-main);
+}
+
+/* Variants */
+.logo[data-variant="light"] .text,
+.logo[data-variant="light"] .accent {
+  color: var(--color-white);
+}
+
+.logo[data-variant="dark"] .text {
+  color: var(--color-text-dark);
+}
+
+.logo[data-variant="dark"] .accent {
+  color: var(--color-secondary-main);
+}
+
+/* Sizes */
+.logo[data-size="sm"] {
+  font-size: var(--font-lg);
+}
+
+.logo[data-size="md"] {
+  font-size: var(--font-xxl);
+}
+
+.logo[data-size="lg"] {
+  font-size: var(--font-xxxl);
+}
+
+.logo[data-size="xl"] {
+  font-size: var(--font-huge);
+}

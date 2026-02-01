@@ -1,0 +1,44 @@
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-base);
+  padding-right: var(--spacing-base);
+}
+
+.noPadding {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Sizes */
+.container[data-size="default"] {
+  max-width: var(--max-width);
+}
+
+.container[data-size="narrow"] {
+  max-width: 960px;
+}
+
+.container[data-size="wide"] {
+  max-width: 1536px;
+}
+
+.container[data-size="full"] {
+  max-width: 100%;
+}
+
+/* Responsive padding */
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--spacing-xl);
+    padding-right: var(--spacing-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--spacing-xxl);
+    padding-right: var(--spacing-xxl);
+  }
+}
