@@ -3,14 +3,14 @@
 import { useEffect, useState } from 'react'
 import styles from './RealtimeStatus.module.css'
 
-export default function RealtimeStatus({ isConnected, lastUpdate, retryCount = 0 }) {
+export default function RealtimeStatus({ isConnected, lastUpdate, retryCount = 0, error }) {
   const [showStatus, setShowStatus] = useState(false)
 
   useEffect(() => {
     // Show status in development, when connection issues occur, or when retrying
     const isDev = process.env.NODE_ENV === 'development'
-    setShowStatus(isDev || !isConnected || retryCount > 0)
-  }, [isConnected, retryCount])
+    setShowStatus(isDev || !isConnected || retryCount > 0 || error)
+  }, [isConnected, retryCount, error])
 
   if (!showStatus) return null
 
@@ -18,7 +18,7 @@ export default function RealtimeStatus({ isConnected, lastUpdate, retryCount = 0
     <div className={`${styles.status} ${isConnected ? styles.connected : styles.disconnected}`}>
       <div className={styles.indicator}>
         <span className={styles.dot}></span>
-        {isConnected ? 'Real-time Connected' : 'Real-time Disconnected'}
+        {error ? 'Real-time Error' : (isConnected ? 'Real-time Connected' : 'Real-time Disconnected')}
         {retryCount > 0 && (
           <span className={styles.retry}>
             (Retry {retryCount})

@@ -16,16 +16,20 @@ const Lightbox = dynamic(() => import('./components/Lightbox'), {
 
 export default function DeliveryGalleryClient({ initialDeliveries, categories }) {
   // Use real-time hook for deliveries
-  const { deliveries, isConnected, retryCount } = useRealtimeDeliveries(initialDeliveries)
+  const { deliveries, isConnected, retryCount, error } = useRealtimeDeliveries(initialDeliveries || [])
   
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
+  // Ensure deliveries and categories are always arrays
+  const safeDeliveries = Array.isArray(deliveries) ? deliveries : []
+  const safeCategories = Array.isArray(categories) ? categories : []
+
   // Filter deliveries
   const filteredDeliveries = selectedCategory
-    ? deliveries.filter((d) => d.category_id === selectedCategory)
-    : deliveries
+    ? safeDeliveries.filter((d) => d.category_id === selectedCategory)
+    : safeDeliveries
 
   // Open lightbox
   const openLightbox = (index) => {
@@ -53,13 +57,13 @@ export default function DeliveryGalleryClient({ initialDeliveries, categories })
 
   return (
     <div className={styles.gallery}>
-      <RealtimeStatus isConnected={isConnected} retryCount={retryCount} />
+      <RealtimeStatus isConnected={isConnected} retryCount={retryCount} error={error} />
       {/* Category Filter */}
       <CategoryFilter
-        categories={categories}
+        categories={safeCategories}
         selected={selectedCategory}
         onSelect={setSelectedCategory}
-        counts={getCategoryCounts(deliveries)}
+        counts={getCategoryCounts(safeDeliveries)}
       />
 
       {/* Gallery Grid */}
