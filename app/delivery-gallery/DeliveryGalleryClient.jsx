@@ -6,7 +6,6 @@ import styles from './DeliveryGalleryClient.module.css'
 import CategoryFilter from './components/CategoryFilter'
 import DeliveryGrid from './components/DeliveryGrid'
 import EmptyState from '@/components/ui/EmptyState'
-import RealtimeStatus from '@/components/ui/RealtimeStatus'
 import { useRealtimeDeliveries } from '@/utils/useRealtimeDeliveries'
 
 // Dynamically import Lightbox to avoid CSS preload warnings
@@ -57,7 +56,6 @@ export default function DeliveryGalleryClient({ initialDeliveries, categories })
 
   return (
     <div className={styles.gallery}>
-      <RealtimeStatus isConnected={isConnected} retryCount={retryCount} error={error} />
       {/* Category Filter */}
       <CategoryFilter
         categories={safeCategories}

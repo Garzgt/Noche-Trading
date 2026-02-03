@@ -8,7 +8,6 @@ import ProductCard from './components/ProductCard'
 import ProductFilter from './components/ProductFilter'
 import SearchBar from './components/SearchBar'
 import EmptyState from '@/components/ui/EmptyState'
-import RealtimeStatus from '@/components/ui/RealtimeStatus'
 import { useRealtimeProducts } from '@/utils/useRealtimeProducts'
 
 export default function ProductsClient({ initialProducts, categories }) {
@@ -60,7 +59,6 @@ export default function ProductsClient({ initialProducts, categories }) {
 
   return (
     <div className={styles.page}>
-      <RealtimeStatus isConnected={isConnected} retryCount={retryCount} />
       <Container>
         <PageTitle subtitle="Browse our complete range of building materials">
           Our Products
