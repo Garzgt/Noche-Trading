@@ -13,6 +13,11 @@ const nextConfig = {
       },
     ],
   },
+  
+  // Optimize CSS loading to reduce preload warnings
+  experimental: {
+    optimizeCss: true,
+  },
 }
 
 export default nextConfig

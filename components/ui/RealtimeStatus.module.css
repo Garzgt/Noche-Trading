@@ -1,0 +1,78 @@
+.status {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  font-size: 12px;
+  z-index: 1000;
+  min-width: 150px;
+}
+
+.connected {
+  border-left: 3px solid var(--color-success);
+}
+
+.disconnected {
+  border-left: 3px solid var(--color-error);
+  animation: pulse 2s infinite;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.connected .dot {
+  background: var(--color-success);
+}
+
+.disconnected .dot {
+  background: var(--color-error);
+  animation: blink 1s infinite;
+}
+
+.timestamp {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.retry {
+  color: var(--color-warning, #f59e0b);
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* Hide in production unless there's an issue */
+@media (max-width: 768px) {
+  .status {
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+    padding: 6px 10px;
+    min-width: 120px;
+  }
+}

@@ -3,8 +3,6 @@ import ProductsClient from './ProductsClient'
 import Loading from './loading'
 import { getProducts, getCategories } from './services/productService'
 
-export const revalidate = 3600
-
 export const metadata = {
   title: 'Products',
   description: 'Browse our complete range of building materials and maritime products.',

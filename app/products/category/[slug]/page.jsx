@@ -10,8 +10,6 @@ import EmptyState from '@/components/ui/EmptyState'
 import Button from '@/components/ui/Button'
 import { getCategoryById, getProductsByCategory, getAllCategories } from './services/categoryService'
 
-export const revalidate = 3600
-
 export async function generateMetadata({ params }) {
   const { slug } = await params
   const category = await getCategoryById(slug)

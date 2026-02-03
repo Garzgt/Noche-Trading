@@ -3,12 +3,17 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import styles from './Header.module.css'
 import { cn } from '@/utils/helpers'
 import Container from '@/components/shared/Container'
 import Logo from '@/components/shared/Logo'
-import MobileMenu from './MobileMenu'
 import { mainNavigation } from '@/config/navigation'
+
+// Dynamically import MobileMenu to avoid CSS preload warnings
+const MobileMenu = dynamic(() => import('./MobileMenu'), {
+  ssr: false
+})
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)

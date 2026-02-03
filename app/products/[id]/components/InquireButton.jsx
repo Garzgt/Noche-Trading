@@ -2,9 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import styles from './InquireButton.module.css'
 import Button from '@/components/ui/Button'
-import Modal from '@/components/ui/Modal'
+
+// Dynamically import Modal to avoid CSS preload warnings
+const Modal = dynamic(() => import('@/components/ui/Modal'), {
+  ssr: false
+})
 
 export default function InquireButton({ product }) {
   const [showModal, setShowModal] = useState(false)

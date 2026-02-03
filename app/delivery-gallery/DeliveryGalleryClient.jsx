@@ -1,21 +1,31 @@
 'use client'
 
 import { useState } from 'react'
+import dynamic from 'next/dynamic'
 import styles from './DeliveryGalleryClient.module.css'
 import CategoryFilter from './components/CategoryFilter'
 import DeliveryGrid from './components/DeliveryGrid'
-import Lightbox from './components/Lightbox'
 import EmptyState from '@/components/ui/EmptyState'
+import RealtimeStatus from '@/components/ui/RealtimeStatus'
+import { useRealtimeDeliveries } from '@/utils/useRealtimeDeliveries'
+
+// Dynamically import Lightbox to avoid CSS preload warnings
+const Lightbox = dynamic(() => import('./components/Lightbox'), {
+  ssr: false
+})
 
 export default function DeliveryGalleryClient({ initialDeliveries, categories }) {
+  // Use real-time hook for deliveries
+  const { deliveries, isConnected, retryCount } = useRealtimeDeliveries(initialDeliveries)
+  
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
   // Filter deliveries
   const filteredDeliveries = selectedCategory
-    ? initialDeliveries.filter((d) => d.category_id === selectedCategory)
-    : initialDeliveries
+    ? deliveries.filter((d) => d.category_id === selectedCategory)
+    : deliveries
 
   // Open lightbox
   const openLightbox = (index) => {
@@ -43,12 +53,13 @@ export default function DeliveryGalleryClient({ initialDeliveries, categories })
 
   return (
     <div className={styles.gallery}>
+      <RealtimeStatus isConnected={isConnected} retryCount={retryCount} />
       {/* Category Filter */}
       <CategoryFilter
         categories={categories}
         selected={selectedCategory}
         onSelect={setSelectedCategory}
-        counts={getCategoryCounts(initialDeliveries)}
+        counts={getCategoryCounts(deliveries)}
       />
 
       {/* Gallery Grid */}

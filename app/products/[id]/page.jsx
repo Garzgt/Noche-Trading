@@ -13,8 +13,6 @@ import Badge from '@/components/ui/Badge'
 import { getProductById, getRelatedProducts } from './services/productDetailService'
 import { STOCK_STATUS_COLORS, STOCK_STATUS_LABELS } from '@/utils/constants'
 
-export const revalidate = 3600
-
 export async function generateMetadata({ params }) {
   const { id } = await params
   const product = await getProductById(id)
